@@ -19,7 +19,7 @@ class HomePage extends StatelessWidget {
               SizedBox(
                 width: 200,
                 child: ElevatedButton(
-                  onPressed: () => context.go('/daily'),
+                  onPressed: () => context.push('/daily'),
                   child: const Text('今日计划'),
                 ),
               ),
@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
               SizedBox(
                 width: 200,
                 child: ElevatedButton(
-                  onPressed: () => context.go('/tasks'),
+                  onPressed: () => context.push('/tasks'),
                   child: const Text('任务列表'),
                 ),
               ),
