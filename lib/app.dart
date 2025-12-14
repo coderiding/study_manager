@@ -1,8 +1,5 @@
-// App 启动、路由注册
-
 import 'package:flutter/material.dart';
-import 'router/app_router.dart';
-import 'core/theme/app_theme.dart';
+import 'core/router/app_router.dart';
 
 class StudyApp extends StatelessWidget {
   const StudyApp({super.key});
@@ -11,8 +8,11 @@ class StudyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'Study Manager',
-      theme: AppTheme.light,
       routerConfig: AppRouter.router,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.blue,
+      ),
     );
   }
 }

@@ -1,16 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import '../../data/repositories/task_repository.dart';
-import '../../data/repositories/review_repository.dart';
-import '../controllers/review_generator.dart';
+import '../controllers/task_controller.dart';
+import '../../data/models/task_model.dart';
 
-final taskRepositoryProvider = Provider((ref) => TaskRepository());
-final reviewRepositoryProvider = Provider((ref) => ReviewRepository());
-final reviewGeneratorProvider = Provider((ref) => ReviewGenerator());
+final taskRepositoryProvider =
+    Provider((ref) => TaskRepository());
 
-final tasksProvider = Provider((ref) {
-  return ref.watch(taskRepositoryProvider).getAllTasks();
-});
-
-final todayReviewProvider = Provider((ref) {
-  return ref.watch(reviewRepositoryProvider).getTodayReviews(DateTime.now());
-});
+final taskControllerProvider =
+    StateNotifierProvider<TaskController, List<TaskModel>>(
+  (ref) => TaskController(ref.read(taskRepositoryProvider)),
+);

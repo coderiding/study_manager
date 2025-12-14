@@ -1,16 +1,16 @@
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:sqflite/sqflite.dart';
+import '../../core/database/app_database.dart';
 import '../models/task_model.dart';
 
 class TaskRepository {
-  final box = Hive.box('tasks');
+  final Database db = AppDatabase.instance.db;
 
-  Future<void> addTask(TaskModel task) async {
-    await box.put(task.id, task.toJson());
+  Future<List<TaskModel>> getAll() async {
+    final list = await db.query('tasks');
+    return list.map(TaskModel.fromMap).toList();
   }
 
-  List<TaskModel> getAllTasks() {
-    return box.values
-        .map((e) => TaskModel.fromJson(Map<String, dynamic>.from(e)))
-        .toList();
+  Future<void> insert(TaskModel task) async {
+    await db.insert('tasks', task.toMap());
   }
 }

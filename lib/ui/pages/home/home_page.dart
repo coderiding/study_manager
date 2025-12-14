@@ -7,24 +7,32 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("学习管理系统")),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ElevatedButton(
-              onPressed: () => context.go('/tasks'),
-              child: const Text("查看任务"),
-            ),
-            ElevatedButton(
-              onPressed: () => context.go('/tasks/create'),
-              child: const Text("添加任务"),
-            ),
-            ElevatedButton(
-              onPressed: () => context.go('/reviews/today'),
-              child: const Text("今日复习"),
-            ),
-          ],
+      appBar: AppBar(
+        title: const Text('首页'),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 200,
+                child: ElevatedButton(
+                  onPressed: () => context.go('/daily'),
+                  child: const Text('今日计划'),
+                ),
+              ),
+              const SizedBox(height: 16),
+              SizedBox(
+                width: 200,
+                child: ElevatedButton(
+                  onPressed: () => context.go('/tasks'),
+                  child: const Text('任务列表'),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

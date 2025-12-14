@@ -1,22 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../logic/providers/app_providers.dart';
 
-class TodayReviewPage extends ConsumerWidget {
+class TodayReviewPage extends StatelessWidget {
   const TodayReviewPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final list = ref.watch(todayReviewProvider);
-
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("今日复习")),
-      body: ListView.builder(
-        itemCount: list.length,
-        itemBuilder: (_, i) => ListTile(
-          title: Text("复习任务：${list[i].taskId}"),
-          subtitle: Text(list[i].reviewTime.toString()),
-        ),
+      appBar: AppBar(
+        title: const Text('今日复习'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: const [
+          _ReviewCard(
+            title: '英语单词：Unit 3',
+            subtitle: '第 2 次复习（艾宾浩斯）',
+          ),
+          _ReviewCard(
+            title: '数学：二次函数',
+            subtitle: '第 1 次复习',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReviewCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+
+  const _ReviewCard({
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ListTile(
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.check_circle_outline),
       ),
     );
   }

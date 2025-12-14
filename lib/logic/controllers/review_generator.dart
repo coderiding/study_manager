@@ -11,7 +11,7 @@ class ReviewGenerator {
       return ReviewScheduleModel(
         id: _uuid.v4(),
         taskId: task.id,
-        reviewTime: task.createTime.add(Duration(days: days)),
+        reviewTime: task.createdAt.add(Duration(days: days)),
         isDone: false,
       );
     }).toList();
