@@ -13,4 +13,21 @@ class TaskRepository {
   Future<void> insert(TaskModel task) async {
     await db.insert('tasks', task.toMap());
   }
+
+   Future<void> update(TaskModel task) async {
+    await db.update(
+      'tasks',
+      task.toMap(),
+      where: 'id = ?',
+      whereArgs: [task.id],
+    );
+  }
+
+  Future<void> delete(String id) async {
+    await db.delete(
+      'tasks',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
 }

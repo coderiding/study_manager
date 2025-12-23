@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -15,6 +16,9 @@ class AppDatabase {
       sqfliteFfiInit();
       var databaseFactory = databaseFactoryFfi;
       final path = join(await getDatabasesPath(), 'study_manager.db');
+
+      debugPrint('📁 Database windows path: $path');
+      
       db = await databaseFactory.openDatabase(path, options: OpenDatabaseOptions(
         version: 1,
         onCreate: _onCreate,
@@ -22,6 +26,9 @@ class AppDatabase {
     } else {
       // Android / iOS
       final path = join(await getDatabasesPath(), 'study_manager.db');
+
+      debugPrint('📁 Database android / ios path: $path');
+
       db = await openDatabase(
         path,
         version: 1,
