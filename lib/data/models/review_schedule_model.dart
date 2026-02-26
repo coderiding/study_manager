@@ -11,6 +11,16 @@ class ReviewScheduleModel {
     required this.isDone,
   });
 
+   /// 转 Map 存入 SQLite
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'task_id': taskId,
+      'review_at': reviewTime.millisecondsSinceEpoch,
+      'finished': isDone ? 1 : 0,
+    };
+  }
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'taskId': taskId,
